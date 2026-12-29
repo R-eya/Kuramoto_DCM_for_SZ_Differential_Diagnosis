@@ -23,8 +23,8 @@ def load_feature_sets():
     """
     
     """
-    df_fc = pd.read_csv("fc_features.csv", index_col="subject_id")
-    df_dcm = pd.read_csv("dcm_features.csv", index_col="subject_id")
+    df_fc = pd.read_csv("data/fc_features.csv", index_col="subject_id")
+    df_dcm = pd.read_csv("data/dcm_features.csv", index_col="subject_id")
 
     labels = df_fc["group"].copy()
     X_fc = df_fc.drop(columns=["group"]) # the features
@@ -71,9 +71,8 @@ def run_genbed_experiment(
     plt.suptitle(f"Permutation Null Test — {name}", y=1.02)
     plt.tight_layout()
     safe_name = name.lower().replace(" ", "_").replace("(", "").replace(")", "")
-    if not os.path.exists("/null_figures"):
-        os.makedirs("/null_figures")
-    plt.savefig(f"/null_figures/fig_null_{safe_name}.png", dpi=200, bbox_inches="tight")
+    os.makedirs("null_figures", exist_ok=True)
+    plt.savefig(f"null_figures/fig_null_{safe_name}.png", dpi=200, bbox_inches="tight")
     plt.close("all")
 
     # 3. Post-hoc mechanistic explanation (for the DCM model)
@@ -92,11 +91,10 @@ def run_genbed_experiment(
                 explanation.shap_values = [sv[:, :, c] for c in range(sv.shape[2])]
 
         gvis.visualise_explanation(explanation)
-        if not os.path.exists("/explain_figures"):
-                os.makedirs("/explain_figures")
+        os.makedirs("explain_figures", exist_ok=True)
         for i, fig_num in enumerate(plt.get_fignums(), start=1):
             fig = plt.figure(fig_num)
-            fig.savefig(f"/explain_figures/fig_explain_{safe_name}_{i}.png", dpi=200, bbox_inches="tight")
+            fig.savefig(f"explain_figures/fig_explain_{safe_name}_{i}.png", dpi=200, bbox_inches="tight")
         plt.close("all")
     return preds_aligned, bal_acc
 

@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import os
 
 NODES = ["VC", "PC", "DLPFC"]  # i.e. the cortexes
 GROUPS = ["HC", "SZ-TD", "SZ-BU"] # healthy, top down, bottom up
@@ -146,9 +147,9 @@ def generate_cohort(
             labels.append(group)
             subject_ids.append(sid)
             subj_idx += 1
-
+    os.makedirs("data", exist_ok=True)
     np.savez(
-        "synthetic_cohort.npz",
+        "data/synthetic_cohort.npz",
         thetas=np.array(all_thetas),     # shape: (90, 1000, 3)
         u=u,                             # shape: (1000,)
         dt=dt,
@@ -162,7 +163,8 @@ def generate_cohort(
 
     # save as csv
     df_fc = pd.DataFrame(fc_rows).set_index("subject_id")
-    df_fc.to_csv("fc_features.csv")
+    os.makedirs("data", exist_ok=True)
+    df_fc.to_csv("data/fc_features.csv")
     return df_fc
 
 if __name__ == "__main__":

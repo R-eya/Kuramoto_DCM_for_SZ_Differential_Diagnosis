@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -134,9 +135,9 @@ def run_bms():
 
     df_dcm = pd.DataFrame(dcm_rows).set_index("subject_id")
     df_bms = pd.DataFrame(bms_rows).set_index("subject_id")
-
-    df_dcm.to_csv("dcm_features.csv")
-    df_bms.to_csv("bms_results.csv")
+    os.makedirs("data", exist_ok=True)
+    df_dcm.to_csv("data/dcm_features.csv")
+    df_bms.to_csv("data/bms_results.csv")
 
 
     print(df_dcm.groupby("group")[["B_PC_to_DLPFC", "B_DLPFC_to_PC"]].mean().round(3))
