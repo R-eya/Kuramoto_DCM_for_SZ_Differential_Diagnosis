@@ -1,7 +1,10 @@
 import sys
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, balanced_accuracy_score
 import warnings
@@ -44,7 +47,17 @@ def run_genbed_experiment(
         X, y, classifier, parameters, return_probabilities=True
     )
     gclass.evaluate_performance(y, predictions)
-    bal_acc = balanced_accuracy_score(y, predictions)
+
+    # Extract subject_id from genbed's MultiIndex (fold, subject_id) and align to y
+    preds_aligned = predictions.copy()
+    if isinstance(preds_aligned.index, pd.MultiIndex):
+        if "subject_id" in preds_aligned.index.names:
+            preds_aligned.index = preds_aligned.index.get_level_values("subject_id")
+        else:
+            preds_aligned.index = preds_aligned.index.get_level_values(-1)
+    preds_aligned = preds_aligned.loc[y.index].squeeze()
+
+    bal_acc = balanced_accuracy_score(y, preds_aligned)
 
     # null testing
     null_predictions = gclass.compute_null_predictions(
@@ -58,8 +71,10 @@ def run_genbed_experiment(
     plt.suptitle(f"Permutation Null Test — {name}", y=1.02)
     plt.tight_layout()
     safe_name = name.lower().replace(" ", "_").replace("(", "").replace(")", "")
-    plt.savefig(f"fig_null_{safe_name}.png", dpi=200, bbox_inches="tight")
-    plt.close()
+    if not os.path.exists("/null_figures"):
+        os.makedirs("/null_figures")
+    plt.savefig(f"/null_figures/fig_null_{safe_name}.png", dpi=200, bbox_inches="tight")
+    plt.close("all")
 
     # 3. Post-hoc mechanistic explanation (for the DCM model)
     if explain:
@@ -77,11 +92,13 @@ def run_genbed_experiment(
                 explanation.shap_values = [sv[:, :, c] for c in range(sv.shape[2])]
 
         gvis.visualise_explanation(explanation)
-        plt.suptitle(f"Mechanistic Feature Explanation — {name}", y=1.02)
-        plt.tight_layout()
-        plt.savefig(f"fig_explain_{safe_name}.png", dpi=200, bbox_inches="tight")
-        plt.close()
-    return predictions, bal_acc
+        if not os.path.exists("/explain_figures"):
+                os.makedirs("/explain_figures")
+        for i, fig_num in enumerate(plt.get_fignums(), start=1):
+            fig = plt.figure(fig_num)
+            fig.savefig(f"/explain_figures/fig_explain_{safe_name}_{i}.png", dpi=200, bbox_inches="tight")
+        plt.close("all")
+    return preds_aligned, bal_acc
 
 def main():
     X_fc, X_dcm, labels = load_feature_sets()
@@ -126,7 +143,7 @@ def main():
     )
 
     plt.tight_layout()
-    plt.savefig("fig3_genbed_confusion_comparison.png", dpi=200)
+    plt.savefig("confusion_comparison.png", dpi=200)
     plt.close()
 
     print("\nSaved fig3_genbed_confusion_comparison.png and genbed null/explanation plots.")

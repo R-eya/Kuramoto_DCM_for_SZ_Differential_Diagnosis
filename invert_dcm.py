@@ -167,7 +167,7 @@ def run_bms():
         ax.legend(frameon=False)
 
     plt.tight_layout()
-    plt.savefig("fig1_parameter_recovery.png", dpi=200)
+    plt.savefig("parameter_recovery.png", dpi=200)
     plt.close()
 
 
@@ -183,7 +183,7 @@ def run_bms():
     ax.set_title("Bayesian Model Selection: Directed DCM vs. Symmetric Coupling")
     ax.legend(frameon=False)
     plt.tight_layout()
-    plt.savefig("fig2_bms_log_bf.png", dpi=200)
+    plt.savefig("bms_log_bf.png", dpi=200)
     plt.close()
     
 
