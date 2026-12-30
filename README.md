@@ -18,8 +18,8 @@ The Patients Working Memory Modulation Varies as:
 | Cohort | $B_{\text{PC}\to\text{DLPFC}}$ (Bottom-Up) | $B_{\text{DLPFC}\to\text{PC}}$ (Top-Down) | Total Frontoparietal Coupling | Mechanistic Interpretation |
 | :--- | :---: | :---: | :---: | :--- |
 | **HC** ($n=30$) | `2.0` | `2.0` | `4.0` | Intact WM gating |
-| **SZ-TD** ($n=30$) | `2.0` | `0.2` | `2.2` | Impaired top-down dysconnection |
-| **SZ-BU** ($n=30$) | `0.2` | `2.0` | `2.2` | Impaired bottom-up dysconnection |
+| **SZ-TD** <br>($n=30$) | `2.0` | `0.2` | `2.2` | Impaired top-down dysconnection |
+| **SZ-BU** <br>($n=30$) | `0.2` | `2.0` | `2.2` | Impaired bottom-up dysconnection |
 
 ---
 
@@ -59,8 +59,10 @@ $$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big
 * $u(t) \in \{0, 1\}$: binary working-memory block input (alternating between Rest and WM every $2.5\text{ s}$ over a $10\text{ s}$ trial).
 * $\sigma \, dW_i(t)$: independent Wiener process noise with diffusion amplitude $\sigma = 0.15$.
 * 
-was using along with stochastic Euler-Maruyama discretization:
-$$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin\big(\theta_j(t) - \theta_i(t)\big) \right] \Delta t + \sigma \sqrt{\Delta t} \, \eta_i(t), \qquad \eta_i(t) \sim \mathcal{N}(0, 1)$$
+along with stochastic Euler-Maruyama discretization:
+$$
+\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin\big(\theta_j(t) - \theta_i(t)\big) \right] \Delta t + \sigma \sqrt{\Delta t} \, \eta_i(t), \qquad \eta_i(t) \sim \mathcal{N}(0, 1)
+$$
 
 To generate a phase time series for all 90 patients over 1000 time steps (10s). All phases were then wrapped to [$-\pi, \pi$].
 
