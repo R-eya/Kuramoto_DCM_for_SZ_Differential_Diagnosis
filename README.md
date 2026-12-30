@@ -1,6 +1,6 @@
 # Kuramoto-DCM for Differential Diagnosis in Schizophrenia
 
-> **[A generative-embedding proof of concept demonstrating how directed Kuramoto Dynamic Causal Modeling resolves directional dysconnection subtypes (Top-Down vs Bottom-Up dysconnection) in schizophrenia.]**
+> **A generative-embedding proof of concept demonstrating how directed Kuramoto Dynamic Causal Modeling resolves directional dysconnection subtypes (Top-Down vs Bottom-Up dysconnection) in schizophrenia.**
 
 ---
 
@@ -52,20 +52,20 @@ flowchart LR
 
 ![Parameter Recovery](parameter_recovery.png)
 
-**Figure 2:** Correlating inferred vs. expected WM Modulation <br>
+**Figure 1:** Correlating inferred vs. expected WM Modulation <br>
 *Left: Bottom-Up WM. Right: Top-Down WM* Patient to patient variation. .
 
 ### Bayesian Model Selection 
 
 ![BMS: Directed DCM vs. Undirected FC](bms_log_bf.png)
 
-**Figure 1:** 2D Phase portraits of competing decision pools ($`r_1`$ vs. $`r_2`$). <br>
+**Figure 2:** 2D Phase portraits of competing decision pools ($`r_1`$ vs. $`r_2`$). <br>
 The log Baye's factor favouring the directed DCM. A value of $\delta F > 3$ is strong evidence for the DCM.
 
 
-### Psychometric Curves
+### Confusion Matrices
 
-![Conufsion Matric Comparison](figures/rnn_psychometric_curves.png)
+![Conufsion Matrices Comparison](confusion_comparison.png)
 
 **Figure 3:** Confusion Matrices comparison between undirected FC and directed DCM <br>
 *Directed DCM has near perfect diagonal whereas the FC struggles to differentaiate between the SZ subgroups.
