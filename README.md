@@ -185,13 +185,12 @@ We can see that the weights of the WM Modulation parameter for DLPFC to PC matte
 
 ## References 
 
-   [1] Frässle, S.; Aponte, E.A.; Bollmann, S.; Brodersen, K.H.; Do, C.T.; Harrison, O.K.; Harrison, S.J.; Heinzle, J.; Iglesias, S.; Kasper, L.; Lomakina, E.I.; Mathys, C.; Müller-Schrader, M.; Pereira, I.; Petzschner, F.H.; Raman, S.; Schöbi, D.; Toussaint, B.; Weber, L.A.; Yao, Y.; Stephan, K.E.; TAPAS: An Open-Source Software Package for Translational Neuromodeling and Computational Psychiatry, Frontiers in Psychiatry 12, 857, 2021. https://doi.org/10.3389/fpsyt.2021.680811
+   [1] Frässle, S., Aponte, E. A., Bollmann, S., Brodersen, K. H., Do, C. T., Harrison, O. K., Harrison, S. J., Heinzle, J., Iglesias, S., Kasper, L., Lomakina, E. I., Mathys, C., Müller-Schrader, M., Pereira, I., Petzschner, F. H., Raman, S., Schöbi, D., Toussaint, B., Weber, L. A., Yao, Y., & Stephan, K. E. (2021). TAPAS: An open-source software package for translational neuromodeling and computational psychiatry. *Frontiers in Psychiatry*, *12*, 857. https://doi.org/10.3389/fpsyt.2021.680811
    
-   [2] Klaas Enno Stephan, Christoph Mathys, Computational approaches to psychiatry, Current Opinion in Neurobiology, Volume 25, 2014, Pages 85-92, ISSN 0959-4388, https://doi.org/10.1016/j.conb.2013.12.007.
-(https://www.sciencedirect.com/science/article/pii/S0959438813002316) 
+   [2] Stephan, K. E., & Mathys, C. (2014). Computational approaches to psychiatry. *Current Opinion in Neurobiology*, *25*, 85–92. https://doi.org/10.1016/j.conb.2013.12.007
 
-   [3] Brodersen, K. H., Deserno, L., Schlagenhauf, F., Lin, Z., Penny, W. D., Buhmann, J. M., & Stephan, K. E. (2013). Dissecting psychiatric spectrum disorders by generative embedding. NeuroImage. Clinical, 4, 98–111. https://doi.org/10.1016/j.nicl.2013.11.002
+   [3] Brodersen, K. H., Deserno, L., Schlagenhauf, F., Lin, Z., Penny, W. D., Buhmann, J. M., & Stephan, K. E. (2013). Dissecting psychiatric spectrum disorders by generative embedding. *NeuroImage: Clinical*, *4*, 98–111. https://doi.org/10.1016/j.nicl.2013.11.002
 
-   [4] Breakspear, M., Heitmann, S., & Daffertshofer, A. (2010). Generative models of cortical oscillations: neurobiological implications of the kuramoto model. Frontiers in human neuroscience, 4, 190. https://doi.org/10.3389/fnhum.2010.00190
+   [4] Breakspear, M., Heitmann, S., & Daffertshofer, A. (2010). Generative models of cortical oscillations: Neurobiological implications of the Kuramoto model. *Frontiers in Human Neuroscience*, *4*, 190. https://doi.org/10.3389/fnhum.2010.00190
    
 
