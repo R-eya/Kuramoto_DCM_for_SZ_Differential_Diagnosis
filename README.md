@@ -118,7 +118,7 @@ To generate a phase time series for all 90 patients over 1000 time steps (10s). 
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
 Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
-$$ \mathbf{Y_i} = \mathbf{X_i}\beta_i + \eta_i $$
+$$ \mathbf{Y_i} = \mathbf{X_i} \beta_i + \eta_i $$
 * $\mathbf{Y_i}$: Known phase rates gotten from differentiating time series.
 * $\mathbf{X_i}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, b_{ij}].T$.
@@ -170,7 +170,7 @@ Labels shuffled and classifier classifies to test weather its better than random
 Using [`genbed.classification.get_default_classifier()`][`genbed.classification.explain_classifier()`] to get SHAP values (how much each parameter influences the classifiers prediction). Produces the figures in [`explain_figures`]
 We can see that the weights of the WM Modulation parameter for PC to DLPFC matter most for the SZ-TD diagnosis and DLPFC to PC for SZ-BU diagnosis.
 
-![SHAP Decision Plot - HC](explain_figures/fig_explain_kuramoto-dcm_3-class_3.jpg)
+![SHAP Decision Plot - HC](explain_figures/fig_explain_kuramoto-dcm_3-class_3.png)
 ![SHAP Beeswarm Plot - SZ-BU](explain_figures/fig_explain_kuramoto-dcm_3-class_4.png)
 
 ---
