@@ -60,9 +60,8 @@ $$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big
 * $\sigma \, dW_i(t)$: independent Wiener process noise with diffusion amplitude $\sigma = 0.15$.
 * 
 along with stochastic Euler-Maruyama discretization:
-$$
-\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin\big(\theta_j(t) - \theta_i(t)\big) \right] \Delta t + \sigma \sqrt{\Delta t} \, \eta_i(t), \qquad \eta_i(t) \sim \mathcal{N}(0, 1)
-$$
+
+$$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin\big(\theta_j(t) - \theta_i(t)\big) \right] \Delta t + \sigma \sqrt{\Delta t} \, \eta_i(t), \qquad \eta_i(t) \sim \mathcal{N}(0, 1)$$
 
 To generate a phase time series for all 90 patients over 1000 time steps (10s). All phases were then wrapped to [$-\pi, \pi$].
 
