@@ -1,16 +1,16 @@
 # Kuramoto-DCM for Differential Diagnosis in Schizophrenia
 
 > **A generative-embedding proof of concept demonstrating how directed Kuramoto Dynamic Causal Modeling resolves directional dysconnection subtypes (Top-Down vs Bottom-Up dysconnection) in schizophrenia.**
-The analysis was performed using the Python genbed toolbox (version 0.1.0, open-source code available as part of the TAPAS software collection:[[1](#references)] https://www.translationalneuromodeling.org/tapas).
+The analysis was performed using the Python genbed toolbox (version 0.1.0, open-source code available as part of the TAPAS software collection: [[1](#references)] https://www.translationalneuromodeling.org/tapas).
 
 ---
 
 ## Motivation & Overview
 
-### Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry" [[2]](#2):
+### Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry" [[2](#references)] :
 
 - Demonstrating the inversion of the Kuramoto-DCM along with TNU's `genbed` can be used for network parameter recovery and differential diagnosis.
-- 3 cohorts (`N = 90`; 30 per group) in the 3-node circuit (`VC`, `PC`, `DLPFC`) replicating ROIs in "Dissecting psychiatric spectrum disorders by generative embedding" [[3]](#3):
+- 3 cohorts (`N = 90`; 30 per group) in the 3-node circuit (`VC`, `PC`, `DLPFC`) replicating ROIs in "Dissecting psychiatric spectrum disorders by generative embedding" [[3](#references)] :
   - **HC:** Intact bidirectional frontoparietal working-memory modulation.
   - **SZ-TD (Top-Down):** Impaired `DLPFC -> PC` modulation, intact `PC -> DLPFC`.
   - **SZ-BU (Bottom-Up):** Impaired `PC -> DLPFC` modulation, intact `DLPFC -> PC`.
@@ -116,7 +116,7 @@ $$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(
 This was run for all 90 patients over 1,000 time steps ($10\text{ s}$).. All phases were then wrapped to ($-\pi, \pi$].
 
 * **Nodes:** Visual Cortex (`VC`), Parietal Cortex (`PC`), Dorsolateral Prefrontal Cortex (`DLPFC`).
-* **Task Input $u(t)$:** Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the Kuramoto model [[4]](#4).
+* **Task Input $u(t)$:** Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the Kuramoto model [[4](#references)] .
 * **Undirected FC Baseline:** Kuramoto order parameter r(t) is a measure of instantaneous global phase synchrony and pairwise PLV is the temporal consistency of the phase difference between a pair of regions.
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
