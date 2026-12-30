@@ -5,8 +5,8 @@ The analysis was performed using the Python genbed toolbox (version 0.1.0, open-
 ---
 
 ## Motivation & Overview
-### Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[2]](#2): <br>
 
+**Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[2]](#2):**  <br>
      - Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis.** <br>
      - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[3]](#3): **<br>
             * HC: Intact bidirectional frontoparietal working-memory modulation. <br>
