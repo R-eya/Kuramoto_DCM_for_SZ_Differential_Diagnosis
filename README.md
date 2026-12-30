@@ -97,8 +97,12 @@ To generate a phase time series for all 90 patients over 1000 time steps (10s). 
 * **Undirected FC Baseline:** `Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).`.
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
-<!-- Explain how exploiting parameter-linearity in the phase-velocity equation yields an exact Gaussian posterior:
-     - Design matrix X and target vector Y (2997 x 15).
+<!-- Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
+$$ **Y_i** = **X_i**\beta_i + \eta_i $$
+* $**Y_i**$: Known phase rates gotten from differentiating time series.
+* $**X_i**$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
+* $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, b_{ij}].T$.
+* $\eta_i$: State noise $\sim \mathcal{N}(0, 2^2)$
      - Zero-mean shrinkage priors on connectivity: N(0, 2^2).
      - Exact posterior mean (mu_N) and covariance (Sigma_N).
      - Analytical Log Model Evidence (Free Energy) for Bayesian Model Selection: Symmetric (m_1) vs. Directed (m_2). -->
@@ -114,15 +118,6 @@ $$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{
 
 ---
 
-## Results
-
-### Parameter Recovery & Bayesian Model Selection
-<!-- Drop in your parameter recovery scatter/correlation metrics and BMS log-Bayes factor (Delta F) results. -->
-
-![Parameter Recovery and BMS](path/to/fig_recovery_bms.png)
-
-* **Parameter Recovery:** `[Insert Pearson r / RMSE between true and inferred A, B, omega]`
-* **BMS ($m_2$ Directed vs. $m_1$ Symmetric):** `[Insert mean Delta F / exceedance probability]`
 
 ### Differential Diagnosis: Undirected FC vs. Kuramoto-DCM
 <!-- Summarize the headline balanced accuracies and permutation p-values in a compact table. -->
@@ -148,17 +143,6 @@ $$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{
 ![SHAP Beeswarm Plot - SZ-BU](explain_figures/fig_explain_kuramoto-dcm_3-class_4.png)
 
 ---
-
-## Repository Structure
-
-```text
-Kuramoto_DCM_for_SZ_Differential_Diagnosis/
-├── sim.py                 # Forward Kuramoto-DCM simulation & undirected FC extraction
-├── invert_dcm.py          # Closed-form Bayesian linear inversion, recovery checks & BMS
-├── run_genbed.py          # TNU genbed nested CV, permutation tests & SHAP explainability
-├── data/                  # Generated synthetic cohort (.npz) & feature tables (.csv)
-├── explain_figures/       # SHAP decision & beeswarm plots
-└── README.md
 
 ## References 
    
