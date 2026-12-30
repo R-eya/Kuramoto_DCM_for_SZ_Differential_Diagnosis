@@ -21,6 +21,7 @@ The Patients Working Memory Modulation Varies as:
 | **SZ-TD** <br>($n=30$) | `2.0` | `0.2` | `2.2` | Impaired top-down dysconnection |
 | **SZ-BU** <br>($n=30$) | `0.2` | `2.0` | `2.2` | Impaired bottom-up dysconnection |
 
+With added noise for patient to patient variation.
 ---
 
 ## 🔀 Pipeline 
@@ -45,6 +46,32 @@ flowchart LR
 ```
 ---
 
+## 📊 Results
+
+### Parameter Recovery
+
+![Parameter Recovery](parameter_recovery.png)
+
+**Figure 2:** Correlating inferred vs. expected WM Modulation <br>
+*Left: Bottom-Up WM. Right: Top-Down WM* Patient to patient variation. .
+
+### Bayesian Model Selection 
+
+![BMS: Directed DCM vs. Undirected FC](bms_log_bf.png)
+
+**Figure 1:** 2D Phase portraits of competing decision pools ($`r_1`$ vs. $`r_2`$). <br>
+The log Baye's factor favouring the directed DCM. A value of $\delta F > 3$ is strong evidence for the DCM.
+
+
+### Psychometric Curves
+
+![Conufsion Matric Comparison](figures/rnn_psychometric_curves.png)
+
+**Figure 3:** Confusion Matrices comparison between undirected FC and directed DCM <br>
+*Directed DCM has near perfect diagonal whereas the FC struggles to differentaiate between the SZ subgroups.
+
+---
+
 ## Generative Model
 
 ### Forward Model: Task-Modulated Kuramoto-DCM (`sim.py`)
@@ -57,7 +84,7 @@ $$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big
 * $A_{ij}$: baseline (resting-state) directed effective connectivity from region $j \to i$.
 * $B_{ij}$: working-memory-gated modulatory connectivity from region $j \to i$.
 * $u(t) \in \{0, 1\}$: binary working-memory block input (alternating between Rest and WM every $2.5\text{ s}$ over a $10\text{ s}$ trial).
-* $\sigma \, dW_i(t)$: independent Wiener process noise with diffusion amplitude $\sigma = 0.15$.
+* $\sigma \, dW_i(t)$: independentnoise with amplitude $\sigma = 0.15$.
 * 
 along with stochastic Euler-Maruyama discretization:
 
@@ -66,8 +93,8 @@ $$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(
 To generate a phase time series for all 90 patients over 1000 time steps (10s). All phases were then wrapped to [$-\pi, \pi$].
 
 * **Nodes:** Visual Cortex (`VC`), Parietal Cortex (`PC`), Dorsolateral Prefrontal Cortex (`DLPFC`).
-* **Task Input $u(t)$:** `[Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[3]](#3).]`.
-* **Undirected FC Baseline:** `[Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).]`.
+* **Task Input $u(t)$:** `Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[3]](#3).`.
+* **Undirected FC Baseline:** `Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).`.
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
 <!-- Explain how exploiting parameter-linearity in the phase-velocity equation yields an exact Gaussian posterior:
