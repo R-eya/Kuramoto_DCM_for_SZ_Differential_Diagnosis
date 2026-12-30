@@ -6,13 +6,14 @@ The analysis was performed using the Python genbed toolbox (version 0.1.0, open-
 
 ## Motivation & Overview
 
-**Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[2]](#2):**  <br>
-- Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis. <br>
-- 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[3]](#3): <br>
-           + HC: Intact bidirectional frontoparietal working-memory modulation. <br>
-           + SZ-TD (Top-Down): Impaired DLPFC -> PC modulation, intact PC -> DLPFC. <br>
-           + SZ-BU (Bottom-Up): Impaired PC -> DLPFC modulation, intact DLPFC -> PC. <br>
-- Compares DCM to undirected FC (using Phase locking value, PVL, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate SZ-TD from SZ-BU.
+### Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[2]](#2):
+
+- Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis.
+- 3 cohorts (`N = 90`; 30 per group) in the 3-node circuit (`VC`, `PC`, `DLPFC`) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[3]](#3):
+  - **HC:** Intact bidirectional frontoparietal working-memory modulation.
+  - **SZ-TD (Top-Down):** Impaired `DLPFC -> PC` modulation, intact `PC -> DLPFC`.
+  - **SZ-BU (Bottom-Up):** Impaired `PC -> DLPFC` modulation, intact `DLPFC -> PC`.
+- Compares DCM to undirected FC (using Phase locking value, PVL, and Kuramoto order parameter, *r(t)*) which depends only on total symmetric coupling and therefore fails to separate **SZ-TD** from **SZ-BU**.
 
 The Patients Working Memory Modulation Varies as:
 | Cohort | $B_{\text{PC}\to\text{DLPFC}}$ (Bottom-Up) | $B_{\text{DLPFC}\to\text{PC}}$ (Top-Down) | Total Frontoparietal Coupling | Mechanistic Interpretation |
