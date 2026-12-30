@@ -120,7 +120,7 @@ To generate a phase time series for all 90 patients over 1000 time steps (10s). 
 Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
 $$ \mathbf{Y_i} = \mathbf{X_i} \beta_i + \eta_i $$
 * $\mathbf{Y_i}$: Known phase rates gotten from differentiating time series.
-* $\mathbf{X_i}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
+* $\mathbf{X_i}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, b_{ij}].T$.
 * $\eta_i$: State noise $\sim \mathcal{N}(0, 2^2)$
 
