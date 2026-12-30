@@ -21,7 +21,7 @@ The Patients Working Memory Modulation Varies as:
 | **SZ-TD** <br>($n=30$) | `2.0` | `0.2` | `2.2` | Impaired top-down dysconnection |
 | **SZ-BU** <br>($n=30$) | `0.2` | `2.0` | `2.2` | Impaired bottom-up dysconnection |
 
-With added noise for patient to patient variation.
+#####*with added noise for patient-to-patient variation.
 ---
 
 ## 🔀 Pipeline 
