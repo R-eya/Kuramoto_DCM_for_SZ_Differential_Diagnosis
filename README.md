@@ -1,13 +1,13 @@
 # Kuramoto-DCM for Differential Diagnosis in Schizophrenia
 
 > **A generative-embedding proof of concept demonstrating how directed Kuramoto Dynamic Causal Modeling resolves directional dysconnection subtypes (Top-Down vs Bottom-Up dysconnection) in schizophrenia.**
-
+The analysis was performed using the Python genbed toolbox (version 0.1.0, open-source code available as part of the TAPAS software collection: [[1]](#1) / https://www.translationalneuromodeling.org/tapas)
 ---
 
 ## Motivation & Overview
-Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[1]](#1): <br>
+Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[2]](#2): <br>
      - Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis. <br>
-     - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[2]](#2): <br>
+     - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[3]](#3): <br>
        * HC: Intact bidirectional frontoparietal working-memory modulation. <br>
        * SZ-TD (Top-Down): Impaired DLPFC -> PC modulation, intact PC -> DLPFC. <br>
        * SZ-BU (Bottom-Up): Impaired PC -> DLPFC modulation, intact DLPFC -> PC. <br>
@@ -113,7 +113,7 @@ $$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(
 To generate a phase time series for all 90 patients over 1000 time steps (10s). All phases were then wrapped to [$-\pi, \pi$].
 
 * **Nodes:** Visual Cortex (`VC`), Parietal Cortex (`PC`), Dorsolateral Prefrontal Cortex (`DLPFC`).
-* **Task Input $u(t)$:** Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[3]](#3).
+* **Task Input $u(t)$:** Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[4]](#4).
 * **Undirected FC Baseline:** Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
@@ -176,10 +176,14 @@ We can see that the weights of the WM Modulation parameter for PC to DLPFC matte
 ---
 
 ## References 
+
+   [1] Frässle, S.; Aponte, E.A.; Bollmann, S.; Brodersen, K.H.; Do, C.T.; Harrison, O.K.; Harrison, S.J.; Heinzle, J.; Iglesias, S.; Kasper, L.; Lomakina, E.I.; Mathys, C.; Müller-Schrader, M.; Pereira, I.; Petzschner, F.H.; Raman, S.; Schöbi, D.; Toussaint, B.; Weber, L.A.; Yao, Y.; Stephan, K.E.; TAPAS: An Open-Source Software Package for Translational Neuromodeling and Computational Psychiatry, Frontiers in Psychiatry 12, 857, 2021. https://doi.org/10.3389/fpsyt.2021.680811
    
-   [1] Klaas Enno Stephan, Christoph Mathys, Computational approaches to psychiatry, Current Opinion in Neurobiology, Volume 25, 2014, Pages 85-92, ISSN 0959-4388, https://doi.org/10.1016/j.conb.2013.12.007.
+   [2] Klaas Enno Stephan, Christoph Mathys, Computational approaches to psychiatry, Current Opinion in Neurobiology, Volume 25, 2014, Pages 85-92, ISSN 0959-4388, https://doi.org/10.1016/j.conb.2013.12.007.
 (https://www.sciencedirect.com/science/article/pii/S0959438813002316) 
 
-   [2] Brodersen, K. H., Deserno, L., Schlagenhauf, F., Lin, Z., Penny, W. D., Buhmann, J. M., & Stephan, K. E. (2013). Dissecting psychiatric spectrum disorders by generative embedding. NeuroImage. Clinical, 4, 98–111. https://doi.org/10.1016/j.nicl.2013.11.002
+   [3] Brodersen, K. H., Deserno, L., Schlagenhauf, F., Lin, Z., Penny, W. D., Buhmann, J. M., & Stephan, K. E. (2013). Dissecting psychiatric spectrum disorders by generative embedding. NeuroImage. Clinical, 4, 98–111. https://doi.org/10.1016/j.nicl.2013.11.002
 
-   [3] Breakspear, M., Heitmann, S., & Daffertshofer, A. (2010). Generative models of cortical oscillations: neurobiological implications of the kuramoto model. Frontiers in human neuroscience, 4, 190. https://doi.org/10.3389/fnhum.2010.00190
+   [4] Breakspear, M., Heitmann, S., & Daffertshofer, A. (2010). Generative models of cortical oscillations: neurobiological implications of the kuramoto model. Frontiers in human neuroscience, 4, 190. https://doi.org/10.3389/fnhum.2010.00190
+   
+
