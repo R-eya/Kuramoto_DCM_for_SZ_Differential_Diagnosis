@@ -5,12 +5,12 @@
 ---
 
 ## Motivation & Overview
-Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[1]](#1):
-     - Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis.
-     - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[2]](#2):
-       * HC: Intact bidirectional frontoparietal working-memory modulation.
-       * SZ-TD (Top-Down): Impaired DLPFC -> PC modulation, intact PC -> DLPFC.
-       * SZ-BU (Bottom-Up): Impaired PC -> DLPFC modulation, intact DLPFC -> PC.
+Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[1]](#1): <br>
+     - Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis. <br>
+     - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[2]](#2): <br>
+       * HC: Intact bidirectional frontoparietal working-memory modulation. <br>
+       * SZ-TD (Top-Down): Impaired DLPFC -> PC modulation, intact PC -> DLPFC. <br>
+       * SZ-BU (Bottom-Up): Impaired PC -> DLPFC modulation, intact DLPFC -> PC. <br>
      - Compares DCM to undirected FC (using Phase locking value, PVL, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate SZ-TD from SZ-BU.
 
 The Patients Working Memory Modulation Varies as:
@@ -58,7 +58,7 @@ flowchart LR
 
 ![BMS: Directed DCM vs. Undirected FC](bms_log_bf.png)
 
-**Figure 2:** 2D Phase portraits of competing decision pools ($`r_1`$ vs. $`r_2`$). <br>
+**Figure 2:** BMS. <br>
 The log Baye's factor favouring the directed DCM. A value of $\delta F > 3$ is strong evidence for the DCM.
 
 
@@ -68,6 +68,27 @@ The log Baye's factor favouring the directed DCM. A value of $\delta F > 3$ is s
 
 **Figure 3:** Confusion Matrices comparison between undirected FC and directed DCM <br>
 *Directed DCM has near perfect diagonal whereas the FC struggles to differentaiate between the SZ subgroups.
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# Clone and setup environment
+git clone https://github.com/R-eya/Kuramoto_DCM_for_SZ_Differential_Diagnosis.git
+cd Kuramoto_DCM_for_SZ_Differential_Diagnosis
+conda env create --file environment.yml
+conda activate genbed
+
+# Generate 90 patient cohort and save as npz. Extract and save FC features (r(t) and PLV):
+python sim.py
+
+# Invert model and plot parameter recovery, and BMS exact log model evidence comparison:
+python invert_dcm.py
+
+# Train TNU's genbed classifier and plot null tests and SHAP plots:
+python run_genbed.py
+```
 
 ---
 
@@ -84,7 +105,7 @@ $$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big
 * $B_{ij}$: working-memory-gated modulatory connectivity from region $j \to i$.
 * $u(t) \in \{0, 1\}$: binary working-memory block input (alternating between Rest and WM every $2.5\text{ s}$ over a $10\text{ s}$ trial).
 * $\sigma \, dW_i(t)$: independentnoise with amplitude $\sigma = 0.15$.
-* 
+
 along with stochastic Euler-Maruyama discretization:
 
 $$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin\big(\theta_j(t) - \theta_i(t)\big) \right] \Delta t + \sigma \sqrt{\Delta t} \, \eta_i(t), \qquad \eta_i(t) \sim \mathcal{N}(0, 1)$$
@@ -97,15 +118,15 @@ To generate a phase time series for all 90 patients over 1000 time steps (10s). 
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
 Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
-$$ **Y_i** = **X_i**\beta_i + \eta_i $$
-* $**Y_i**$: Known phase rates gotten from differentiating time series.
-* $**X_i**$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
+$$ \mathbf{Y_i} = \mathbf{X_i}\beta_i + \eta_i $$
+* $\mathbf{Y_i}$: Known phase rates gotten from differentiating time series.
+* $\mathbf{X_i}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, b_{ij}].T$.
 * $\eta_i$: State noise $\sim \mathcal{N}(0, 2^2)$
 
-Using Baye's rule, $p(\beta | Y) \propto p(Y | \beta))p(\beta), we can get the covariance and mean after seeing N points:
+Using Baye's rule, $p(\beta | Y) \propto p(Y | \beta))p(\beta), we can get the covariance and mean after seeing N points: <br>
 
-$$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{-1}, \qquad \mu_N = \Sigma_N \left(\Sigma_0^{-1}\mu_0 + \frac{1}{\sigma_\epsilon^2} X^\top Y\right)$$
+$$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{-1}, \qquad \mu_N = \Sigma_N \left(\Sigma_0^{-1}\mu_0 + \frac{1}{\sigma_\epsilon^2} X^\top Y\right)$$ <br>
 
 where $\Sigma_0 = 1 / (\sigma_{prior})^2$ and $\mu_0 = \mu_{omega}$
 
@@ -118,42 +139,36 @@ Which is used to compare the evidence for each of the two models.
 Each patients raw phase data is compressed into two feature vectors for each of the two models: [$X_{DIR}, X_{FC}$]. $X_{DIR}$ is the 15 inferred posterior means from inverting the model and using the above extraction. $$X_{FC}$ is a 8 undirected r(t) and PLV values.
 
 #### Classifer 
-[genbed.classification.get_default_classifier()] is used to predict labels from the feature vectors (TNU's genbed predict included nested CV and L2-regularisation to prevent overshooting.
+[`genbed.classification.get_default_classifier()`] is used to predict labels from the feature vectors (TNU's genbed predict included nested CV and L2-regularisation to prevent overshooting.
 
 #### Performance Comparison
-[genbed.classification.evaluate_performance()] to generate confusion matrix plots.
-
-#### Null-check 
-[genbed.classification.compute_null_predictions()] to plot null tests over 10 permutations for each model on both 3 group then SZ subgroup classification.
-Labels shuffled and classifier classifies to test weather its better than random chance over [n_perms] = 10 times.
-| | |
-|:---:|:---:|
-| <img src="null_figures/fig_null_kuramoto-dcm_3-class.png" width="400"> | <img src="null_figures/fig_null_kuramoto-dcm_sz-subtypes" width="400"> |
-| <img src="null_figures/fig_null_fc_3-class" width="400"> | <img src="null_figures/fig_null_fc_sz-subtypes" width="400"> |
-*
+[`genbed.classification.evaluate_performance()`] to generate confusion matrix plots.
 
 ---
 
-
 ### Differential Diagnosis: Undirected FC vs. Kuramoto-DCM
-<!-- Summarize the headline balanced accuracies and permutation p-values in a compact table. -->
+#### Null-check 
+[`genbed.classification.compute_null_predictions()`] to plot null tests over 10 permutations for each model on both 3 group then SZ subgroup classification.
+Labels shuffled and classifier classifies to test weather its better than random chance over [n_perms] = 10 times.
+| | |
+|:---:|:---:|
+| <img src="null_figures/fig_null_kuramoto-dcm_3-class.png" width="400"> | <img src="null_figures/fig_null_kuramoto-dcm_sz-subtypes.png" width="400"> |
+| <img src="null_figures/fig_null_fc_3-class.png" width="400"> | <img src="null_figures/fig_null_fc_sz-subtypes.png" width="400"> |
+* x-axis is the accuracy score achieved and y-axis is the probability density of the classified getting the score for the specified grouping diagnosis.
+* As we can see both models perform better than random chance when diagnosing between the 3 groups however, the accuracy of the undirected FC model lies in the middle of its null distribution. Whereas the directed Kuramoto DCM clearly beats random chance.
 
 | Task | Feature Space | Balanced Accuracy | Permutation $p$-value ($M=100$) |
 | :--- | :--- | :---: | :---: |
-| **3-Class (HC / SZ-TD / SZ-BU)** | Undirected FC (`PLV + r(t)`) | `[XX.X%]` | `[p = ...]` |
-| **3-Class (HC / SZ-TD / SZ-BU)** | **Kuramoto-DCM (`MAP params`)** | **`[100.0%]`** | **`[p = 0.0099]`** |
-| **2-Class (SZ-TD vs. SZ-BU)** | Undirected FC (`PLV + r(t)`) | `[~50.0%]` | `[p = ... (n.s.)]` |
-| **2-Class (SZ-TD vs. SZ-BU)** | **Kuramoto-DCM (`MAP params`)** | **`[100.0%]`** | **`[p = 0.0099]`** |
+| **3-Class (HC / SZ-TD / SZ-BU)** | Kuramoto-DCM (`MAP params`) | `[98.9%]` | `[p = 0.091]` |
+| **3-Class (HC / SZ-TD / SZ-BU)** | Undirected FC (`PLV + r(t)`)| `[51.1%]` | `[p = 0.091]` |
+| **2-Class (SZ-TD vs. SZ-BU)** | Kuramoto-DCM (`MAP params`)) | `[98.3%]` | `[p = 0.091]` |
+| **2-Class (SZ-TD vs. SZ-BU)** | Undirected FC (`PLV + r(t)`) | `[53.3%]` | `[p = 1.000]` |
 
-![Confusion Matrix Comparison](path/to/fig3_genbed_confusion_comparison.png)
-
-<!-- Optional: add permutation null distribution figure(s) here -->
-![Permutation Null Distributions](path/to/fig_null_distribution.png)
 
 ### Mechanistic Explainability (SHAP)
-<!-- Highlight what SHAP proves:
-     - HC decision plot shows a logical AND-gate requiring both B_DLPFC_to_PC and B_PC_to_DLPFC to be intact.
-     - SZ-BU / SZ-TD beeswarm plots confirm the classifier relies exclusively on frontoparietal B-matrix weights while ignoring baseline A and omega. -->
+
+Using [`genbed.classification.get_default_classifier()`][`genbed.classification.explain_classifier()`] to get SHAP values (how much each parameter influences the classifiers prediction). Produces the figures in [`explain_figures`]
+We can see that the weights of the WM Modulation parameter for PC to DLPFC matter most for the SZ-TD diagnosis and DLPFC to PC for SZ-BU diagnosis.
 
 ![SHAP Decision Plot - HC](explain_figures/fig_explain_kuramoto-dcm_3-class_3.jpg)
 ![SHAP Beeswarm Plot - SZ-BU](explain_figures/fig_explain_kuramoto-dcm_3-class_4.png)
@@ -168,7 +183,3 @@ Labels shuffled and classifier classifies to test weather its better than random
    [2] Brodersen, K. H., Deserno, L., Schlagenhauf, F., Lin, Z., Penny, W. D., Buhmann, J. M., & Stephan, K. E. (2013). Dissecting psychiatric spectrum disorders by generative embedding. NeuroImage. Clinical, 4, 98–111. https://doi.org/10.1016/j.nicl.2013.11.002
 
    [3] Breakspear, M., Heitmann, S., & Daffertshofer, A. (2010). Generative models of cortical oscillations: neurobiological implications of the kuramoto model. Frontiers in human neuroscience, 4, 190. https://doi.org/10.3389/fnhum.2010.00190
-
-   [5] Cirunay, Michelle & Ódor, Géza & Papp, István & Deco, Gustavo. (2025). Scale-free behavior of weight distributions of connectomes. Physical Review Research. 7. 10.1103/PhysRevResearch.7.013134. 
-   
-   [6] https://www.sciencedirect.com/topics/medicine-and-dentistry/alpha-wave
