@@ -1,7 +1,7 @@
 # Kuramoto-DCM for Differential Diagnosis in Schizophrenia
 
 > **A generative-embedding proof of concept demonstrating how directed Kuramoto Dynamic Causal Modeling resolves directional dysconnection subtypes (Top-Down vs Bottom-Up dysconnection) in schizophrenia.**
-The analysis was performed using the Python genbed toolbox (version 0.1.0, open-source code available as part of the TAPAS software collection: [[1]]([^1]) / https://www.translationalneuromodeling.org/tapas).
+[^1]The analysis was performed using the Python genbed toolbox (version 0.1.0, open-source code available as part of the TAPAS software collection: [^1] https://www.translationalneuromodeling.org/tapas).
 
 ---
 
