@@ -5,14 +5,13 @@
 ---
 
 ## Motivation & Overview
-
-<!-- Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[1]](#1):
+Continuation of [previous project](https://github.com/R-eya/Kuramoto-Hebbian-Style-Pruning-of-Synthetic-Connectomes), inspired by "Computational approaches to psychiatry". [[1]](#1):
      - Demonstrating the inversion of the Kuramoto phase model and a DCM along with TNU's genbed can be used for network parameter recovery and differential diagnosis.
      - 3 cohorts (N = 90; 30 per group) in the 3-node circuit (VC, PC, DLPFC) replicating ROI's in "Dissecting psychiatric spectrum disorders by generative embedding" [[2]](#2):
        * HC: Intact bidirectional frontoparietal working-memory modulation.
        * SZ-TD (Top-Down): Impaired DLPFC -> PC modulation, intact PC -> DLPFC.
        * SZ-BU (Bottom-Up): Impaired PC -> DLPFC modulation, intact DLPFC -> PC.
-     - Compares DCM to undirected FC (using Phase locking value, PVL, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate SZ-TD from SZ-BU. -->
+     - Compares DCM to undirected FC (using Phase locking value, PVL, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate SZ-TD from SZ-BU.
 
 The Patients Working Memory Modulation Varies as:
 | Cohort | $B_{\text{PC}\to\text{DLPFC}}$ (Bottom-Up) | $B_{\text{DLPFC}\to\text{PC}}$ (Top-Down) | Total Frontoparietal Coupling | Mechanistic Interpretation |
@@ -93,28 +92,45 @@ $$\theta_i(t + \Delta t) = \theta_i(t) + \left[ \omega_i + \sum_{j \neq i} \big(
 To generate a phase time series for all 90 patients over 1000 time steps (10s). All phases were then wrapped to [$-\pi, \pi$].
 
 * **Nodes:** Visual Cortex (`VC`), Parietal Cortex (`PC`), Dorsolateral Prefrontal Cortex (`DLPFC`).
-* **Task Input $u(t)$:** `Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[3]](#3).`.
-* **Undirected FC Baseline:** `Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).`.
+* **Task Input $u(t)$:** Binary input starting at 0 and alternating every 2.5s over 10s and time steps of 0.01s inspired by methods in Generative models of cortical oscillations: neurobiological implications of the kuramoto model [[3]](#3).
+* **Undirected FC Baseline:** Kuramoto order parameter r(t) is a measure of global phase coherence and pairwise PLV is the consistency of r(t).
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
-<!-- Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
+Since Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct a feature vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
 $$ **Y_i** = **X_i**\beta_i + \eta_i $$
 * $**Y_i**$: Known phase rates gotten from differentiating time series.
 * $**X_i**$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]}$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, b_{ij}].T$.
 * $\eta_i$: State noise $\sim \mathcal{N}(0, 2^2)$
-     - Zero-mean shrinkage priors on connectivity: N(0, 2^2).
-     - Exact posterior mean (mu_N) and covariance (Sigma_N).
-     - Analytical Log Model Evidence (Free Energy) for Bayesian Model Selection: Symmetric (m_1) vs. Directed (m_2). -->
+
+Using Baye's rule, $p(\beta | Y) \propto p(Y | \beta))p(\beta), we can get the covariance and mean after seeing N points:
 
 $$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{-1}, \qquad \mu_N = \Sigma_N \left(\Sigma_0^{-1}\mu_0 + \frac{1}{\sigma_\epsilon^2} X^\top Y\right)$$
 
-### Generative Embedding & Explainability (`run_genbed.py`)
-<!-- Summarize the TNU `genbed` classification pipeline:
-     - Feature sets compared: Undirected FC (8 features) vs. Kuramoto-DCM MAP estimates (15 features).
-     - Tasks: 3-Class (HC vs. SZ-TD vs. SZ-BU) and 2-Class Differential Diagnosis (SZ-TD vs. SZ-BU).
-     - Validation: 10-fold nested stratified cross-validation + M = [100] permutation null tests.
-     - Explainability: Game-theoretic SHAP values via `gclass.explain_classifier`. -->
+where $\Sigma_0 = 1 / (\sigma_{prior})^2$ and $\mu_0 = \mu_{omega}$
+
+### Generative Embedding (`run_genbed.py`)
+Using the above parameters we can derive the exact log model evidence:
+$$\log p(Y \mid m) = -\frac{N}{2} \log(2\pi \sigma_\epsilon^2) - \frac{1}{2\sigma_\epsilon^2} \|Y - X\mu_N\|^2 - \frac{1}{2}(\mu_N - \mu_0)^\top \Sigma_0^{-1}(\mu_N - \mu_0) + \frac{1}{2}\big(\log|\Sigma_N| - \log|\Sigma_0|\big)$$
+Which is used to compare the evidence for each of the two models.
+
+#### Training data 
+Each patients raw phase data is compressed into two feature vectors for each of the two models: [$X_{DIR}, X_{FC}$]. $X_{DIR}$ is the 15 inferred posterior means from inverting the model and using the above extraction. $$X_{FC}$ is a 8 undirected r(t) and PLV values.
+
+#### Classifer 
+[genbed.classification.get_default_classifier()] is used to predict labels from the feature vectors (TNU's genbed predict included nested CV and L2-regularisation to prevent overshooting.
+
+#### Performance Comparison
+[genbed.classification.evaluate_performance()] to generate confusion matrix plots.
+
+#### Null-check 
+[genbed.classification.compute_null_predictions()] to plot null tests over 10 permutations for each model on both 3 group then SZ subgroup classification.
+Labels shuffled and classifier classifies to test weather its better than random chance over [n_perms] = 10 times.
+| | |
+|:---:|:---:|
+| <img src="null_figures/fig_null_kuramoto-dcm_3-class.png" width="400"> | <img src="null_figures/fig_null_kuramoto-dcm_sz-subtypes" width="400"> |
+| <img src="null_figures/fig_null_fc_3-class" width="400"> | <img src="null_figures/fig_null_fc_sz-subtypes" width="400"> |
+*
 
 ---
 
