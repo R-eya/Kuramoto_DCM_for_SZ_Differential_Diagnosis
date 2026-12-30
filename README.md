@@ -21,8 +21,8 @@ The patients' working-memory modulation varies as:
 | Cohort | $B_{\text{PC}\to\text{DLPFC}}$ (Bottom-Up) | $B_{\text{DLPFC}\to\text{PC}}$ (Top-Down) | Total Frontoparietal Coupling | Mechanistic Interpretation |
 | :--- | :---: | :---: | :---: | :--- |
 | **HC** <br>($n=30$)| `2.0` | `2.0` | `4.0` | Intact WM gating |
-| **SZ-TD** <br>($n=30$) | `2.0` | `0.2` | `2.2` | Top-down dysconnection (impaired `DLPFC -> PC` WM gating |
-| **SZ-BU** <br>($n=30$) | `0.2` | `2.0` | `2.2` | Bottom-up dysconnection (impared `PC -> DLPFC` WM gating |
+| **SZ-TD** <br>($n=30$) | `2.0` | `0.2` | `2.2` | Impaired `DLPFC -> PC` WM gating |
+| **SZ-BU** <br>($n=30$) | `0.2` | `2.0` | `2.2` | Impared `PC -> DLPFC` WM gating |
 
 *with added noise for patient-to-patient variation.*
 
