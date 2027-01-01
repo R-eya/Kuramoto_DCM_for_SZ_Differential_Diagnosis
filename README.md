@@ -121,7 +121,9 @@ This was run for all 90 patients over 1,000 time steps ($10\text{ s}$).. All pha
 
 ### Closed-Form Bayesian Inversion & BMS (`invert_dcm.py`)
 Since the Kuramoto Equation is linear in the parameters ($\omega, A, B$) and we have the phase time series for each patient, we can construct an target vector, **Y**, by unwrapping and differentiating the time series. We then set up a linear equation:
+
 $$ \mathbf{Y} = \mathbf{X} \beta + \epsilon $$
+
 * $\mathbf{Y}$: Known phase rates obtained from differentiating time series.
 * $\mathbf{X}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, B_{ij}]^\top$.
