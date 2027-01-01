@@ -14,7 +14,7 @@ The analysis was performed using the Python genbed toolbox (version 0.1.0, open-
   - **HC:** Intact bidirectional frontoparietal working-memory modulation.
   - **SZ-TD (Top-Down):** Impaired `DLPFC -> PC` modulation, intact `PC -> DLPFC`.
   - **SZ-BU (Bottom-Up):** Impaired `PC -> DLPFC` modulation, intact `DLPFC -> PC`.
-- Compares DCM to undirected FC (using Phase locking value, PLV, and Kuramoto order parameter, $r(t)$) which depends only on total symmetric coupling and therefore fails to separate **SZ-TD** from **SZ-BU**.
+- Compares DCM to undirected FC (using Phase locking value, PLV, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate **SZ-TD** from **SZ-BU**.
 
 The patients' working-memory modulation varies as:
 
