@@ -14,7 +14,7 @@ The analysis was performed using the Python genbed toolbox (version 0.1.0, open-
   - **HC:** Intact bidirectional frontoparietal working-memory modulation.
   - **SZ-TD (Top-Down):** Impaired `DLPFC -> PC` modulation, intact `PC -> DLPFC`.
   - **SZ-BU (Bottom-Up):** Impaired `PC -> DLPFC` modulation, intact `DLPFC -> PC`.
-- Compares DCM to undirected FC (using Phase locking value, PLV, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate **SZ-TD** from **SZ-BU**.
+- Compares DCM to unected FC (using Phase locking value, PLV, and Kuramoto order parameter, r(t)) which depends only on total symmetric coupling and therefore fails to separate **SZ-TD** from **SZ-BU**.
 
 The patients' working-memory modulation varies as:
 
@@ -145,7 +145,7 @@ Which is used to compare the evidence for the directed Kuramoto DCM against the 
 ### Generative Embedding (`run_genbed.py`)
 
 #### Training data 
-Each patient's raw phase data is compressed into two feature vectors for each of the two models: [$X_{DIR}, X_{FC}$]. $X_{DIR}$ is the 15 inferred posterior means from inverting the model and using the above extraction. $X_{FC}$ is a an 8-dimensional vector of undirected r_mean and PLV features
+Each patient's raw phase data is compressed into two feature vectors for each of the two models: $[X_{DIR}, X_{FC}]$. $X_{DIR}$ is the 15 inferred posterior means from inverting the model and using the above extraction. $X_{FC}$ is a an 8-dimensional vector of undirected r_mean and PLV features
 
 #### Classifier 
 [`genbed.classification.get_default_classifier()`] is used to predict labels from the feature vectors (TNU's genbed predict includes nested CV and L2-regularisation to prevent overfitting).
