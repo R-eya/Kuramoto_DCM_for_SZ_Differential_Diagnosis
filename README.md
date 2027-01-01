@@ -133,8 +133,8 @@ Using Bayes rule, $p(\beta | Y) \propto p(Y | \beta))p(\beta)$, we can get the c
 
 $$\Sigma_N = \left(\Sigma_0^{-1} + \frac{1}{\sigma_\epsilon^2} X^\top X\right)^{-1}, \qquad \mu_N = \Sigma_N \left(\Sigma_0^{-1}\mu_0 + \frac{1}{\sigma_\epsilon^2} X^\top Y\right)$$ <br>
 
-where prior covariance is $\Sigma_0 = \operatorname{diag}(\sigma_{\text{prior}}^2)$ and
-$$\mu_0 = \big[\,\mu_\omega,\; \mu_\omega,\; \mu_\omega,\; \mathbf{0}_{k}\,\big]^\top, \quad k \in \{8, 12\}$$
+where prior covariance, $\Sigma_0 = diag(\sigma_{prior}^2)$
+and $\mu_0 = np.concatenate([\mu_{omega}, \mu_{omega}, \mu_{omega}]$, [0 x remaining parameters (8 or 12)])
 
 Using the above parameters we can derive the exact log model evidence:
 $$\log p(Y \mid m) = -\frac{N}{2} \log(2\pi \sigma_\epsilon^2) - \frac{1}{2\sigma_\epsilon^2} \|Y - X\mu_N\|^2 - \frac{1}{2}(\mu_N - \mu_0)^\top \Sigma_0^{-1}(\mu_N - \mu_0) + \frac{1}{2}\big(\log|\Sigma_N| - \log|\Sigma_0|\big)$$
