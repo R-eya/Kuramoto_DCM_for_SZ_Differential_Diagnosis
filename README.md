@@ -127,7 +127,7 @@ $$ \mathbf{Y} = \mathbf{X} \beta + \epsilon $$
 * $\mathbf{Y}$: Known phase rates obtained from differentiating time series.
 * $\mathbf{X}$: Known components of Kuramoto Equation $[1, sin(\theta_j - \theta_i), u(t)sin(\theta_j - \theta_i)]$.
 * $\beta$: Unknown parameter vector $[\omega_i, A_{ij}, B_{ij}]^\top$.
-* $\epsilon$: State noise $\sim \mathcal{N}(0, 1.5^2)$ - note $\sigma_{\epsilon} = \sigma_{phase diffussion} / (\Delta t) $
+* $\epsilon$: State noise $\sim \mathcal{N}(0, 1.5^2)$ - note $\sigma_{\epsilon} = \sigma_{phase_diffussion} / (\Delta t) $
 
 Using Bayes rule, $p(\beta | Y) \propto p(Y | \beta))p(\beta)$, we can get the covariance and mean after seeing N points: <br>
 
