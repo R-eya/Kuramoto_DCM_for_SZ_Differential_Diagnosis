@@ -100,14 +100,14 @@ python run_genbed.py
 ### Forward Model: Task-Modulated Kuramoto-DCM (`sim.py`)
 The Kuramoto Equation:
 
-$$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin(\theta_j(t) - \theta_i(t)) \right] dt + \sigma \, dW_i(t)$$
+$$d\theta_i(t) = \left[ \omega_i + \sum_{j \neq i} \big(A_{ij} + u(t) B_{ij}\big) \sin(\theta_j(t) - \theta_i(t)) \right] dt + \sigma \ dW_i(t)$$
 
 * $\theta_i(t) \in (-\pi, \pi]$: instantaneous oscillation phase of region $i$.
 * $\omega_i$: intrinsic angular frequency (alpha band, $2\pi \times (9.5\text{–}10.5\text{ Hz})$ rad/s).
 * $A_{ij}$: baseline (resting-state) directed effective connectivity from region $j \to i$.
 * $B_{ij}$: working-memory-gated modulatory connectivity from region $j \to i$.
 * $u(t) \in \{0, 1\}$: binary working-memory block input (alternating between Rest and WM every $2.5\text{ s}$ over a $10\text{ s}$ trial).
-* $\sigma \, dW_i(t)$: independent noise with amplitude $\sigma = 0.15$.
+* $\sigma \ dW_i(t)$: independent noise with amplitude $\sigma = 0.15$.
 
 along with stochastic Euler-Maruyama discretization:
 
